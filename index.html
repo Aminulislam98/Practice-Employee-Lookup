@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Core Web Dev 11 — Employee Lookup Portal</title>
+
+    <!-- ✅ External CSS file (optional) -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ✅ Favicon -->
+    <link rel="shortcut icon" href="images/image.png" type="image/x-icon" />
+
+    <!-- ✅ Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="min-h-screen bg-[#F5F7FA] text-slate-900">
+    <!-- =========================
+         1) HEADER (Top government-style header)
+         ========================= -->
+    <header class="bg-[#0A2342] text-white">
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4"
+      >
+        <!-- Left: Title + Subtitle -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-base md:text-lg truncate">
+              Core Web Dev 11 — Employee Lookup Portal
+            </h1>
+            <p class="text-white/80 text-xs md:text-sm truncate">
+              Internal directory • Authorized access only
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Password hint + Status pill (Top) -->
+        <div class="hidden md:flex items-center gap-2">
+          <span
+            class="px-3 py-1 rounded text-xs font-bold bg-white/10 border border-white/15"
+          >
+            Password: 1891
+          </span>
+
+          <!-- ✅ JS will update this text (Ready / Verified / Denied / Not Found) -->
+          <span
+            id="pillTop"
+            class="px-3 py-1 rounded text-xs font-bold bg-white/10 border border-white/15"
+          >
+            Ready
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================
+         2) NOTICE BAR (Info message)
+         ========================= -->
+    <section class="bg-[#E7F0FF] border-b border-[#C7D7FF]">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-start gap-3">
+        <div
+          class="mt-[2px] h-5 w-5 rounded-full bg-[#0A2342] text-white grid place-items-center text-xs font-black"
+        >
+          i
+        </div>
+        <div class="text-sm text-slate-800">
+          <p class="font-bold">Notice</p>
+          <p class="text-slate-700">
+            Use exact employee name spelling. Enter the directory password to
+            view the record.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         3) MAIN CONTENT
+         ========================= -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <!-- Page Title -->
+      <div class="mb-5">
+        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">
+          Search Employee Record
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Enter Name + Password, then click Search.
+        </p>
+      </div>
+
+      <!-- =========================
+           4) TWO COLUMN LAYOUT
+           Left: Search Form
+           Right: Result Panel
+           ========================= -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- =========================
+             4A) SEARCH PANEL (Inputs + Buttons)
+             ========================= -->
+        <section class="bg-white border border-slate-200 rounded-lg shadow-sm">
+          <div class="px-5 py-4 border-b border-slate-200">
+            <h3 class="font-extrabold text-base">Search Form</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Fields marked with * are required.
+            </p>
+          </div>
+
+          <div class="p-5 grid gap-4">
+            <!-- Name input -->
+            <div>
+              <label
+                for="name"
+                class="block text-sm font-bold text-slate-700 mb-1"
+              >
+                Full Name <span class="text-rose-600">*</span>
+              </label>
+
+              <!-- ✅ JS will read value from this input -->
+              <input
+                id="name"
+                type="text"
+                placeholder="e.g. Mostafijur"
+                class="w-full px-4 py-3 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-4 focus:ring-[#E7F0FF] focus:border-[#0A2342]"
+              />
+
+              <p class="text-xs text-slate-500 mt-1">
+                Tip: name must match exactly.
+              </p>
+            </div>
+
+            <!-- Password input -->
+            <div>
+              <label
+                for="password"
+                class="block text-sm font-bold text-slate-700 mb-1"
+              >
+                Directory Password <span class="text-rose-600">*</span>
+              </label>
+
+              <!-- ✅ JS will read value from this input -->
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter password"
+                class="w-full px-4 py-3 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-4 focus:ring-[#E7F0FF] focus:border-[#0A2342]"
+              />
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-3">
+              <!-- ✅ JS will add click event on this button -->
+              <button
+                id="verifyBtn"
+                class="flex-1 px-4 py-3 rounded-md bg-[#0A2342] text-white font-extrabold hover:brightness-110 active:translate-y-[1px]"
+              >
+                Search
+              </button>
+
+              <!-- ✅ JS will add click event on this button (reset) -->
+              <button
+                id="clearBtn"
+                class="px-4 py-3 rounded-md bg-slate-100 border border-slate-200 text-slate-800 font-extrabold hover:bg-slate-200 active:translate-y-[1px]"
+              >
+                Reset
+              </button>
+            </div>
+
+            <!-- ✅ JS will show validation / success / error messages here -->
+            <p id="status" class="text-sm font-extrabold"></p>
+          </div>
+        </section>
+
+        <!-- =========================
+             4B) RESULT PANEL (Where output will show)
+             ========================= -->
+        <section class="bg-white border border-slate-200 rounded-lg shadow-sm">
+          <div
+            class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3"
+          >
+            <div>
+              <h3 class="font-extrabold text-base">Employee Record</h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Simple view (no busy UI).
+              </p>
+            </div>
+
+            <!-- ✅ JS will update this pill status too -->
+            <span
+              id="pill"
+              class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 border border-slate-200 text-slate-700"
+            >
+              Ready
+            </span>
+          </div>
+
+          <!-- ✅✅✅ RESULT OUTPUT AREA ✅✅✅
+               JS will replace this inner HTML/text with the employee details -->
+          <div id="output" class="p-5">
+            <p class="text-sm text-slate-600">
+              No record loaded. Search to view details.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================
+           5) FOOTER
+           ========================= -->
+      <footer
+        class="mt-8 text-xs text-slate-500 border-t border-slate-200 pt-4"
+      >
+        © <span id="year"></span> Core Web Dev 11 • Employee Lookup Portal
+      </footer>
+    </main>
+
+    <!-- ✅ External JS file (You will write JS here) -->
+    <script src="employee-lookup.js"></script>
+  </body>
+</html>
